@@ -9,8 +9,8 @@
   <meta name="description" content="LeGarage в Уфе: сезонная замена колёс R17–R22 и хранение комплекта. Посмотрите, что входит в услуги, и узнайте стартовую цену. Демонстрационный проект.">
   <link rel="preload" href="oswald-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="wheel-hero.css">
-  <script defer src="wheel-scroll.js"></script>
+  <link rel="stylesheet" href="wheel-hero.css?v=cinema">
+  <script defer src="wheel-scroll.js?v=cinema"></script>
 </head>
 <body class="wheel-home">
 <a class="skip" href="#main">К содержанию</a>
@@ -23,10 +23,13 @@
   <section class="wheel-scene" aria-labelledby="home-title">
     <div class="wheel-scene__media" aria-hidden="true">
       <div class="wheel-scene__frame">
-        <div class="wheel-scene__grid"></div>
-        <div class="wheel-scene__light"></div>
-        <div class="wheel-canvas"><img class="wheel-photo" src="wheel-photo.webp" alt="" width="1440" height="1440" fetchpriority="high"></div>
+        <div class="wheel-scene__camera">
+          <div class="wheel-scene__grid"></div>
+          <div class="wheel-scene__light"></div>
+          <div class="wheel-canvas"><img class="wheel-photo" src="wheel-photo.webp" alt="" width="1440" height="1440" fetchpriority="high"></div>
+        </div>
         <div class="wheel-scene__shade"></div>
+        <div class="wheel-scene__dark"></div>
       </div>
     </div>
     <div class="wheel-scene__intro shell">

@@ -1,4 +1,4 @@
-/* A scroll-responsive photograph behind a single, naturally scrolling hero. */
+/* The wheel rotates locally; an independent camera moves the whole background. */
 .wheel-home .site-header{position:absolute;inset:0 0 auto;z-index:3;background:linear-gradient(180deg,#11110ef0 0%,#11110e6e 100%);border-color:#f5f0e732}
 .wheel-home .site-header .concept-tag{color:#e3e1d8}
 .wheel-scene{
@@ -6,16 +6,21 @@
   --wheel-x:76%;
   --wheel-y:51%;
   --stage-height:100vh;
-  --runway:min(38vh,330px);
+  --runway:min(78vh,680px);
   position:relative;isolation:isolate;
   min-height:var(--stage-height);
-  background:#10110e;
+  background:var(--ink);
 }
 .wheel-scene.scroll-active{min-height:calc(var(--stage-height) + var(--runway))}
-@supports(height:100svh){.wheel-scene{--stage-height:100svh;--runway:min(38svh,330px)}}
+@supports(height:100svh){.wheel-scene{--stage-height:100svh;--runway:min(78svh,680px)}}
 .wheel-scene__media{position:absolute;inset:0;pointer-events:none;user-select:none;z-index:-1}
 .wheel-scene__frame{position:sticky;top:0;height:var(--stage-height);overflow:hidden;background:#131411}
-.wheel-scene__grid,.wheel-scene__light,.wheel-scene__shade{position:absolute;inset:0}
+.wheel-scene__camera,.wheel-scene__grid,.wheel-scene__light,.wheel-scene__shade,.wheel-scene__dark{position:absolute;inset:0}
+.scroll-active .wheel-scene__camera{
+  transform-origin:var(--wheel-x) var(--wheel-y);
+  transform:translate3d(calc((50% - var(--wheel-x))*var(--camera-track,0)),calc((50% - var(--wheel-y))*var(--camera-track,0)),0) scale(var(--camera-zoom,1));
+}
+.wheel-scene__dark{background:var(--ink);opacity:var(--scene-dark,0)}
 .wheel-scene__grid{
   background:
     repeating-linear-gradient(90deg,transparent 0 79px,#eeffd00d 79px 80px),
@@ -44,6 +49,9 @@
   padding-top:114px;padding-bottom:102px;
 }
 .wheel-scene__copy{max-width:49rem;min-width:0}
+.scroll-active .wheel-scene__copy,.scroll-active .wheel-scene__footer{opacity:var(--copy-opacity,1)}
+.scroll-active .wheel-scene__copy:focus-within,.scroll-active .wheel-scene__footer:focus-within{opacity:1}
+.copy-off .wheel-scene__copy:not(:focus-within),.copy-off .wheel-scene__footer:not(:focus-within){visibility:hidden}
 .wheel-scene__copy h1{
   color:var(--paper);font:700 clamp(5rem,10vw,10.5rem)/.95 var(--display);
   text-transform:uppercase;letter-spacing:-.043em;
@@ -92,7 +100,9 @@
 @media(max-height:500px) and (orientation:landscape){.wheel-scene__intro{padding-top:96px;padding-bottom:65px}.wheel-scene__copy h1{font-size:clamp(3.2rem,14vh,4.7rem);margin-block:12px}.wheel-scene__actions{margin-top:11px}}
 @media(prefers-reduced-motion:reduce){
   .wheel-scene{--runway:0px}
-  .wheel-photo{transform:none}
+  .wheel-photo,.scroll-active .wheel-scene__camera{transform:none}
+  .wheel-scene__dark{opacity:0}
+  .scroll-active .wheel-scene__copy,.scroll-active .wheel-scene__footer{opacity:1;visibility:visible}
 }
 
 .wheel-scene__credit{background:#10110ee8;padding:5px 8px;border-radius:3px;color:#e3e1d8}

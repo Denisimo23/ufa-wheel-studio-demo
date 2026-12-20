@@ -1,23 +1,36 @@
 (() => {
   const section = document.querySelector('.wheel-scene');
   const media = section?.querySelector('.wheel-scene__frame');
-  const wheel = section?.querySelector('.wheel-photo');
-  if (!section || !media || !wheel) return;
+  if (!section || !media) return;
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = value => Math.max(0, Math.min(1, value));
+  const ease = value => value * value * (3 - 2 * value);
+  const phase = (progress, from, to) => ease(clamp((progress - from) / (to - from)));
+  const properties = ['--wheel-angle', '--camera-zoom', '--camera-track', '--scene-dark', '--copy-opacity'];
   let frame = 0;
   let start = 0;
   let distance = 1;
-  let lastAngle;
+  let lastProgress;
 
   function update() {
     frame = 0;
     if (reducedMotion.matches) return;
-    const progress = Math.max(0, Math.min(1, (window.scrollY - start) / distance));
-    const angle = Math.round(progress * 2700) / 10;
-    if (angle === lastAngle) return;
-    lastAngle = angle;
-    wheel.style.setProperty('--wheel-angle', angle + 'deg');
+    const progress = clamp((window.scrollY - start) / distance);
+    if (progress === lastProgress) return;
+    lastProgress = progress;
+
+    // First turn on the spot, then approach the hub, then hold black briefly.
+    const copy = 1 - phase(progress, .09, .39);
+    const values = [
+      (progress * 480).toFixed(2) + 'deg',
+      (1 + 2.45 * phase(progress, .11, .77)).toFixed(4),
+      phase(progress, .17, .72).toFixed(4),
+      phase(progress, .55, .91).toFixed(4),
+      copy.toFixed(4)
+    ];
+    properties.forEach((property, i) => section.style.setProperty(property, values[i]));
+    section.classList.toggle('copy-off', copy === 0);
   }
 
   function requestUpdate() {
@@ -34,8 +47,9 @@
     section.classList.toggle('scroll-active', !reducedMotion.matches);
     if (reducedMotion.matches) {
       window.removeEventListener('scroll', requestUpdate);
-      wheel.style.removeProperty('--wheel-angle');
-      lastAngle = undefined;
+      properties.forEach(property => section.style.removeProperty(property));
+      section.classList.remove('copy-off');
+      lastProgress = undefined;
     } else {
       window.addEventListener('scroll', requestUpdate, { passive: true });
       measure();
@@ -44,8 +58,7 @@
 
   window.addEventListener('resize', measure, { passive: true });
   window.addEventListener('pageshow', measure);
-  const preferenceChanged = reducedMotion.addEventListener ? 'addEventListener' : 'addListener';
-  if (preferenceChanged === 'addEventListener') reducedMotion.addEventListener('change', applyPreference);
+  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', applyPreference);
   else reducedMotion.addListener(applyPreference);
   applyPreference();
 })();
