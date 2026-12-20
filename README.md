@@ -12,6 +12,6 @@
 
 ## Что внутри
 
-`index.html` — главная; `services.html` — услуги; `calculator.html` — подбор и стартовые цены; `contacts.html` — публичные контакты и маршрут. Иллюстрация колеса оригинальная векторная, не фотография мастерской. Источники фактов — в `SOURCES.md`, лицензии шрифтов — в файлах `Oswald-OFL.txt` и `Manrope-OFL.txt`.
+`index.html` — главная; `services.html` — услуги; `calculator.html` — подбор и стартовые цены; `contacts.html` — публичные контакты и маршрут. На главной использована фотография колеса Volkswagen Passat: [Vision Boost Silver alloy wheel](https://commons.wikimedia.org/wiki/File:Vision_Boost_Silver_alloy_wheel.jpg), Colin Venable, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Фон убран, фото выровнено для анимации. Это не фотография мастерской или работы LeGarage. Источники фактов — в `SOURCES.md`, лицензии шрифтов — в файлах `Oswald-OFL.txt` и `Manrope-OFL.txt`.
 
 Фиксированные цены по диаметру не придуманы: «от» относится ко всей услуге, не к конкретному колесу. Если выбраны две услуги, калькулятор показывает их отдельно.

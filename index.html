@@ -9,8 +9,10 @@
   <meta name="description" content="LeGarage в Уфе: сезонная замена колёс R17–R22 и хранение комплекта. Посмотрите, что входит в услуги, и узнайте стартовую цену. Демонстрационный проект.">
   <link rel="preload" href="oswald-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="wheel-hero.css">
+  <script defer src="wheel-scroll.js"></script>
 </head>
-<body>
+<body class="wheel-home">
 <a class="skip" href="#main">К содержанию</a>
 <header class="site-header"><div class="shell header-row">
   <a class="brand" href="index.html" aria-label="LeGarage, главная" aria-current="page"><i aria-hidden="true"></i>Le<span>Garage</span></a>
@@ -18,24 +20,34 @@
   <nav class="nav" aria-label="Основное меню"><a href="services.html">Услуги</a><a href="calculator.html">Подбор</a><a href="contacts.html">Контакты</a></nav>
 </div></header>
 <main id="main">
-  <section class="shop-hero shell" aria-labelledby="home-title">
-    <div class="hero-copy">
-      <p class="eyebrow city-credit"><span aria-hidden="true"></span>УФА <b>/</b> КОЛЁСНАЯ МАСТЕРСКАЯ</p>
-      <h1 id="home-title">Колёса <br><em>по сезону.</em></h1>
-      <p class="hero-intro">Сменить шины, отбалансировать колёса и оставить второй комплект до следующего сезона.</p>
-      <div class="hero-actions"><a class="btn" href="calculator.html">Подобрать услугу</a><a class="plain-link" href="services.html">Что входит в работу</a></div>
+  <section class="wheel-scene" aria-labelledby="home-title">
+    <div class="wheel-scene__media" aria-hidden="true">
+      <div class="wheel-scene__frame">
+        <div class="wheel-scene__grid"></div>
+        <div class="wheel-scene__light"></div>
+        <div class="wheel-canvas"><img class="wheel-photo" src="wheel-photo.webp" alt="" width="1440" height="1440" fetchpriority="high"></div>
+        <div class="wheel-scene__shade"></div>
+      </div>
     </div>
-    <figure class="wheel-plate">
-      <img src="hero.svg" width="960" height="760" alt="Литой диск и протектор крупным планом; между спицами виден салатовый суппорт" fetchpriority="high">
-      <figcaption><span>LE GARAGE <b>/</b> КОЛЁСНЫЙ УЗЕЛ</span><span>ЭСКИЗ</span></figcaption>
-    </figure>
+    <div class="wheel-scene__intro shell">
+      <div class="wheel-scene__copy">
+        <p class="eyebrow city-credit"><span aria-hidden="true"></span>УФА <b>/</b> КОЛЁСНАЯ МАСТЕРСКАЯ</p>
+        <h1 id="home-title">Колёса <em>по сезону.</em></h1>
+        <p class="wheel-scene__lead">Сменить шины, отбалансировать колёса и оставить второй комплект до следующего сезона.</p>
+        <div class="wheel-scene__actions"><a class="btn" href="calculator.html">Подобрать услугу</a><a class="plain-link" href="services.html">Что входит в работу</a></div>
+      </div>
+      <div class="wheel-scene__footer">
+        <a class="wheel-scene__down" href="#home-services"><span aria-hidden="true">↓</span> Цены и услуги</a>
+        <a class="wheel-scene__credit" href="https://commons.wikimedia.org/wiki/File:Vision_Boost_Silver_alloy_wheel.jpg" rel="noopener" title="Colin Venable · Wikimedia Commons · CC0 1.0; кадрирование и выравнивание">Фото: Colin Venable · CC0</a>
+      </div>
+    </div>
   </section>
   <div class="shell tech-strip" aria-label="Особенности мастерской">
     <div><strong>R17–R22</strong><span>Диаметры колёс</span></div>
     <div><strong>Corghi</strong><span>Шиномонтажный станок</span></div>
     <div><strong>С 2009</strong><span>Студия в Уфе</span></div>
   </div>
-  <section class="service-section" aria-labelledby="service-title"><div class="shell">
+  <section class="service-section" id="home-services" aria-labelledby="service-title"><div class="shell">
     <div class="section-top"><div><p class="eyebrow">Работы и цены</p><h2 id="service-title">Два дела на сезон</h2></div><a class="plain-link" href="services.html">Все подробности</a></div>
     <div class="priceboard">
       <article><span class="service-line-icon" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2"><circle cx="28" cy="28" r="20"/><circle cx="28" cy="28" r="12"/><circle cx="28" cy="28" r="3"/><path d="M28 16v9m12 3h-9m-3 12v-9m-12-3h9"/></svg></span>
